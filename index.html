@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snooker & Pool Club Manager · demo by Navera Marketing</title>
+<meta name="description" content="Try a snooker and pool club system: table QR starts the timer, add players mid-game, the bill splits by minutes played, cash + UPI confirmed by the owner. Demo by Navera Marketing, Sonipat.">
+<meta property="og:title" content="Snooker & Pool Club Manager · live demo">
+<meta property="og:description" content="Table QR timer, fair split bill, cash + UPI that finally match. Demo by Navera Marketing, Sonipat.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#0d6b4a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3ee;--card:#fff;--ink:#14201b;--mut:#69756f;--line:#e3e1d8;--felt:#0d6b4a;--felt2:#16a06d;--soft:#e3f3ec;--red:#d9363e;--redsoft:#fdecec;--amb:#b7791f;--ambsoft:#fdf3e1;--blu:#2856c7;--blusoft:#e8eefc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:24px;max-width:480px;margin:0 auto}
+html{background:#e4e2d9}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+.mono{font-family:'JetBrains Mono',Consolas,monospace;font-variant-numeric:tabular-nums}
+.top{display:flex;align-items:center;gap:12px;padding:18px 18px 12px}
+.logo{width:40px;height:40px;border-radius:12px;background:radial-gradient(circle at 35% 30%,var(--felt2),var(--felt));display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.top h1{font-size:19px;font-weight:700;line-height:1.1}.top small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.top .who{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--felt);background:var(--soft);padding:7px 11px;border-radius:999px}
+.tabs{display:flex;gap:6px;margin:4px 16px 14px;background:#e9e7de;padding:5px;border-radius:14px}
+.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;padding:9px 4px;border-radius:10px;position:relative}
+.tabs a.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tabs a i{font-style:normal;position:absolute;top:3px;right:8px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;font-weight:700}
+.pad{padding:0 16px}
+h2{font-size:24px;font-weight:700;margin:4px 0 2px}.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.box small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.box b{display:block;font-size:24px;font-weight:700;margin-top:4px}
+.box.g b{color:var(--felt)}.box.r b{color:var(--amb)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tb{border-radius:20px;padding:14px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;min-height:168px;display:flex;flex-direction:column}
+.tb.run{background:linear-gradient(160deg,#0f7a54,#0a573c);border:0;color:#fff;box-shadow:0 12px 26px -14px rgba(13,107,74,.9)}
+.tb .nm{font-size:15px;font-weight:700}.tb .rt{font-size:12px;opacity:.7;font-weight:500}
+.tb .st{position:absolute;top:13px;right:12px;font-size:10.5px;font-weight:700;letter-spacing:.1em;padding:4px 8px;border-radius:999px;background:var(--soft);color:var(--felt)}
+.tb.run .st{background:rgba(255,255,255,.18);color:#fff}
+.tb .st:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
+.tb .tm{font-size:27px;font-weight:700;margin-top:auto;letter-spacing:-.02em}
+.tb .ft{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:4px;opacity:.85}
+.tb .free{margin-top:auto;font-size:14px;color:var(--mut);font-weight:500}
+.tb .free b{display:block;font-size:22px;color:var(--felt);font-weight:700}
+.bar{height:10px;border-radius:9px;background:#e9e7de;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--felt),var(--felt2));border-radius:9px}
+.wide{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:15px 16px;border-radius:16px;margin-bottom:12px;text-decoration:none}
+.wide em{font-style:normal;background:var(--red);border-radius:999px;padding:3px 10px;font-size:13px}
+.list{display:flex;flex-direction:column;gap:9px}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:0 0 40px}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block;font-size:15px;font-weight:600}.row .nm small{font-size:12.5px;color:var(--mut)}
+.amt{text-align:right;font-weight:700;font-size:16px}.amt small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;margin-top:3px}
+.pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em}
+.p-upi{color:var(--blu);background:var(--blusoft)}.p-cash{color:var(--amb);background:var(--ambsoft)}.p-ok{color:var(--felt);background:var(--soft)}.p-wait{color:var(--red);background:var(--redsoft)}
+.okb{background:var(--felt);color:#fff;font-weight:700;font-size:13.5px;padding:10px 13px;border-radius:12px;flex:0 0 auto}
+.sec{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin:18px 0 9px}
+/* player view (opened from the table QR) */
+.hero{margin:0 16px 14px;border-radius:24px;padding:20px;background:radial-gradient(120% 90% at 20% 0%,#19a873 0%,#0d6b4a 55%,#094a33 100%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#f3f0e6 9% 30%,#d8d2bf 70%);opacity:.18}
+.hero small{font-size:12px;font-weight:700;letter-spacing:.14em;opacity:.8}
+.hero h2{font-size:28px;margin:6px 0 2px;color:#fff}.hero p{font-size:14px;opacity:.85}
+.clock{font-size:54px;font-weight:700;letter-spacing:-.03em;margin-top:14px;line-height:1}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.12em;background:rgba(255,255,255,.16);padding:6px 10px;border-radius:999px;margin-top:12px}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#7dffbf;box-shadow:0 0 10px #7dffbf}
+.money{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
+.money span{font-size:13px;opacity:.8}.money b{font-size:24px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:600;color:var(--mut)}
+.field input{border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;background:#fff;color:var(--ink);outline:none}
+.field input:focus{border-color:var(--felt)}
+.go{display:block;width:100%;background:var(--felt);color:#fff;font-weight:700;font-size:16px;padding:15px;border-radius:16px;box-shadow:0 10px 24px -12px rgba(13,107,74,.9)}
+.go.dark{background:var(--ink);box-shadow:none}
+.go.line{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.gap{height:10px}
+.prow{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.prow .nm{flex:1}.prow .nm b{display:block;font-size:15px;font-weight:600}.prow .nm small{font-size:12.5px;color:var(--mut)}
+.prow .t{font-size:15px;font-weight:700;text-align:right}.prow .t small{display:block;font-family:Jost;font-size:12px;color:var(--mut);font-weight:600}
+.new{animation:fl 1.2s ease}
+@keyframes fl{0%{background:#d7f5e6}100%{background:#fff}}
+.addbox{display:none;gap:8px;margin-top:9px}.addbox.on{display:flex}
+.addbox input{flex:1;border:1.5px solid var(--felt);border-radius:14px;padding:12px 14px;font-size:16px;outline:none}
+.addbox button{background:var(--felt);color:#fff;font-weight:700;padding:0 18px;border-radius:14px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.45;margin:10px 2px 0}
+.billh{margin:0 16px 14px;border-radius:24px;padding:18px 20px;background:#fff;border:1px solid var(--line)}
+.billh small{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mut)}
+.billh .tot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.billh .tot b{font-size:34px;font-weight:800;color:var(--ink)}
+.billh .tot span{font-size:14px;color:var(--mut);font-weight:500;text-align:right}
+.seg{display:flex;height:14px;border-radius:9px;overflow:hidden;margin-top:12px;gap:2px}
+.seg i{display:block;height:100%}
+.share{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.share .h{display:flex;align-items:center;gap:12px}
+.share .h .nm{flex:1}.share .h .nm b{display:block;font-size:16px;font-weight:600}.share .h .nm small{font-size:12.5px;color:var(--mut)}
+.share .h .a{font-size:24px;font-weight:800}
+.paybtns{display:flex;gap:8px;margin-top:12px}
+.paybtns button{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:14px}
+.b-upi{background:var(--blu);color:#fff}.b-cash{background:var(--ambsoft);color:var(--amb)}
+.sent{margin-top:12px;font-size:13.5px;font-weight:600;padding:10px 12px;border-radius:12px;background:#f4f3ee;color:var(--mut)}
+.sent.ok{background:var(--soft);color:var(--felt)}
+.hrs{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.hrs .l{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.split{display:flex;height:16px;border-radius:9px;overflow:hidden;margin-top:10px}
+.split i{display:block;height:100%}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mut);font-weight:600;margin-top:8px}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.demo{display:table;margin:22px auto 0;font-size:11px;font-weight:700;letter-spacing:.12em;color:#7b6a3a;background:#f2e8cc;padding:7px 11px;border-radius:999px;z-index:30}
+.try{margin:16px 16px 0;padding:14px;border-radius:18px;background:#fff;border:1px dashed #cfcab9;font-size:13px;color:var(--mut)}
+.try b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.try .tl{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.try a,.try button{font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#f4f3ee;color:var(--ink);text-decoration:none}
+.try p{line-height:1.45}
+.nav{margin:12px 16px 0;padding:14px;border-radius:18px;background:#1a0710;color:#f2e3d9;font-size:13px;display:flex;flex-direction:column;gap:9px;text-align:center}
+.nav a{display:block;background:#25d366;color:#063b1d;font-weight:700;font-size:15px;padding:12px;border-radius:14px;text-decoration:none}
+.empty{text-align:center;color:var(--mut);font-size:14px;padding:22px;background:#fff;border:1px dashed var(--line);border-radius:16px}
+</style></head><body>
+<div id="app"></div>
+<div class="demo">DEMO · SAMPLE DATA</div>
+<div class="try"><b>Try it</b>
+  <div class="tl"><a href="#tables">Owner: tables</a><a href="#t=3">Table QR (Pool 1)</a><a href="#pay">Payments</a><a href="#dash">Today</a></div>
+  <div class="tl"><button id="ff">⏩ +10 min</button><button id="rst">↺ Reset demo</button></div>
+  <p>Everything here is sample data saved only in this browser. Old sample data refreshes itself after a few hours. For a real club, Navera puts a QR on every table and links the counter and owner phones.</p></div>
+<div class="nav"><span>Built by <b>Navera Marketing</b>, Sonipat</span>
+  <a href="https://wa.me/919588193144?text=CLUB" target="_blank" rel="noopener">Want this for your club? WhatsApp “CLUB”</a></div>
+<script>
+/* Cue Corner: a snooker / pool club demo by Navera Marketing.
+   Owner views: #tables, #pay, #dash.  Player view (what the table QR opens): #t=1..4.  Bill: #bill=<gameId>.
+   One device only: tables, timers and payments live in localStorage. Across phones it needs a relay (like Elementa's). */
+const KEY = 'cuecorner-v1';
+const MIN = 60000;
+let S = load();
+function now(){ return Date.now() + (S.off||0); }
+window.__shift = s => { S.off = (S.off||0) + s*1000; save(); draw(); };
+
+function seed(){
+  const T = Date.now();
+  const at = m => T - m*MIN;
+  const tables = [
+    {id:1, name:'Snooker 1', rate:240, game:{id:'g101', start:at(52), players:[{n:'Rahul',join:at(52)},{n:'Aman',join:at(52)}]}},
+    {id:2, name:'Snooker 2', rate:240, game:{id:'g102', start:at(73), players:[{n:'Sahil',join:at(73)},{n:'Mohit',join:at(73)},{n:'Karan',join:at(25)}]}},
+    {id:3, name:'Pool 1', rate:180, game:null},
+    {id:4, name:'Pool 2', rate:180, game:{id:'g103', start:at(18), players:[{n:'Deepak',join:at(18)},{n:'Arjun',join:at(18)}]}},
+  ];
+  const past = [
+    [1, 330, 245, [['Nitin',330],['Vikas',330]], ['upi','cash'], ['ok','ok']],
+    [2, 310, 220, [['Gaurav',310],['Ankit',310],['Sumit',270]], ['upi','upi','cash'], ['ok','ok','ok']],
+    [4, 290, 230, [['Lucky',290],['Sunny',290]], ['cash','cash'], ['ok','ok']],
+    [3, 260, 175, [['Rohit',260],['Manish',260]], ['upi','upi'], ['ok','ok']],
+    [1, 215, 120, [['Pankaj',215],['Vinay',215],['Tarun',180]], ['upi','cash','upi'], ['ok','ok','ok']],
+    [4, 200, 110, [['Ajay',200],['Naveen',200]], ['upi','cash'], ['ok','ok']],
+    [3, 150, 70, [['Harsh',150],['Yash',150]], ['upi','cash'], ['ok','wait']],
+    [2, 190, 95, [['Ravi',190],['Kunal',190]], ['upi',null], ['wait',null]],
+  ];
+  const done = past.map(([tid, s, e, ps, pays, st], k) => {
+    const t = tables.find(x=>x.id===tid);
+    const g = {id:'p'+k, table:tid, start:at(s), end:at(e), players:ps.map(([n,j])=>({n, join:at(j)}))};
+    g.players.forEach(p=>p.leave=g.end);
+    const b = bill(g, t.rate);
+    g.total = b.total; g.shares = b.shares.map((x,i)=>({...x, pay:pays[i], status:st[i], at:g.end+MIN*(2+i)}));
+    return g;
+  });
+  return {off:0, born:T, tables, done};
+}
+function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.tables && s.born && Date.now()-s.born < 6*3600000) return s; }catch(e){} const s = seed(); localStorage.setItem(KEY, JSON.stringify(s)); return s; }
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+
+/* fair split: every stretch of table time is shared by the players who were on the table then */
+function bill(g, rate){
+  const end = g.end || now();
+  const cuts = [...new Set([g.start, end, ...g.players.map(p=>p.join), ...g.players.map(p=>p.leave||end)])].filter(x=>x>=g.start && x<=end).sort((a,b)=>a-b);
+  const raw = g.players.map(()=>0), mins = g.players.map(p=>((p.leave||end)-p.join)/MIN);
+  for (let i=0;i<cuts.length-1;i++){
+    const a = cuts[i], b = cuts[i+1];
+    const on = g.players.map((p,k)=>p.join<=a && (p.leave||end)>=b ? k : -1).filter(k=>k>=0);
+    if (!on.length) continue;
+    const cost = rate*(b-a)/3600000;
+    on.forEach(k=>raw[k]+=cost/on.length);
+  }
+  const total = Math.round(rate*(end-g.start)/3600000);
+  const shares = raw.map(Math.round);
+  const diff = total - shares.reduce((a,b)=>a+b,0);
+  if (shares.length) shares[raw.indexOf(Math.max(...raw))] += diff;
+  return {total, mins:(end-g.start)/MIN, shares:g.players.map((p,k)=>({n:p.n, mins:Math.round(mins[k]), amt:shares[k]}))};
+}
+const hms = ms => { const s = Math.max(0, Math.floor(ms/1000)); return [s/3600|0, (s%3600)/60|0, s%60].map(x=>String(x).padStart(2,'0')).join(':'); };
+const rs = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const clockT = t => new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+const COL = ['#0d6b4a','#2856c7','#b7791f','#9b3fb5','#d9363e','#0f8a8a'];
+const col = n => COL[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
+const av = n => `<div class="av" style="background:${col(n)}">${n[0]}</div>`;
+const esc = s => s.replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function route(){ const h = location.hash.slice(1) || 'tables'; const [k, v] = h.split('='); return {k, v}; }
+window.addEventListener('hashchange', ()=>{ window.scrollTo(0,0); draw(); });
+
+function ownerTop(on){
+  const pend = S.done.flatMap(g=>g.shares).filter(s=>s.status==='wait').length;
+  return `<div class="top"><div class="logo">CC</div><div><h1>Cue Corner</h1><small>Snooker &amp; Pool · Sonipat</small></div><div class="who">OWNER</div></div>
+  <nav class="tabs"><a href="#tables" class="${on==='tables'?'on':''}">Tables</a><a href="#pay" class="${on==='pay'?'on':''}">Payments${pend?`<i>${pend}</i>`:''}</a><a href="#dash" class="${on==='dash'?'on':''}">Today</a></nav>`;
+}
+
+function vTables(){
+  const run = S.tables.filter(t=>t.game);
+  const pend = S.done.flatMap(g=>g.shares).filter(s=>s.status==='wait');
+  const cards = S.tables.map(t=>{
+    if (!t.game) return `<a class="tb" href="#t=${t.id}" style="text-decoration:none;color:inherit"><div class="nm">${t.name}</div><div class="rt">${rs(t.rate)}/hr</div><span class="st">FREE</span><div class="free"><b>Free</b>QR ready on table</div></a>`;
+    const b = bill(t.game, t.rate), n = t.game.players.filter(p=>!p.leave).length;
+    return `<a class="tb run" href="#t=${t.id}" style="text-decoration:none"><div class="nm">${t.name}</div><div class="rt">${rs(t.rate)}/hr · since ${clockT(t.game.start)}</div><span class="st">LIVE</span>
+      <div class="tm mono" data-tick="${t.game.start}">${hms(now()-t.game.start)}</div><div class="ft"><span>👥 ${n} players</span><span data-amt="${t.id}">${rs(b.total)}</span></div></a>`;
+  }).join('');
+  return ownerTop('tables') + `<div class="pad"><h2>Tables</h2><div class="sub">${run.length} of ${S.tables.length} running · tap a table to open it</div>
+  <div class="grid">${cards}</div>
+  <a class="wide" href="#pay"><span>Payments to confirm</span><em>${pend.length} · ${rs(pend.reduce((a,s)=>a+s.amt,0))}</em></a>
+  <a class="wide" href="#dash" style="background:#fff;color:var(--ink);border:1px solid var(--line)"><span>Collected today</span><b>${rs(collected().all)}</b></a></div>`;
+}
+
+function collected(){
+  const ok = S.done.flatMap(g=>g.shares).filter(s=>s.status==='ok');
+  const upi = ok.filter(s=>s.pay==='upi').reduce((a,s)=>a+s.amt,0), cash = ok.filter(s=>s.pay==='cash').reduce((a,s)=>a+s.amt,0);
+  return {upi, cash, all:upi+cash};
+}
+
+function vPlayer(id){
+  const t = S.tables.find(x=>x.id===+id);
+  if (!t) return '<div class="pad"><h2>Table not found</h2></div>';
+  const head = `<div class="top"><div class="logo">CC</div><div><h1>Cue Corner</h1><small>Opened from the table QR</small></div><div class="who">${t.name.toUpperCase()}</div></div>`;
+  if (!t.game) return head + `<div class="hero"><small>TABLE QR · ${t.name.toUpperCase()}</small><h2>Table free hai 🎱</h2><p>${rs(t.rate)} per hour · billed by the minute</p></div>
+    <div class="pad"><div class="field"><label>Your name</label><input id="pn" placeholder="e.g. Rohan" autocomplete="off"></div>
+    <button class="go" data-start="${t.id}">▶ Start game</button>
+    <p class="note">The timer starts on the counter's screen too. Friends can join any time with “Add player”.</p></div>`;
+  const g = t.game, b = bill(g, t.rate);
+  const rows = g.players.map((p,k)=>`<div class="prow ${p._new?'new':''}">${av(p.n)}<div class="nm"><b>${esc(p.n)}</b><small>joined ${clockT(p.join)}</small></div><div class="t mono" data-tick="${p.join}">${hms(now()-p.join)}<small data-share="${k}">${rs(b.shares[k].amt)} so far</small></div></div>`).join('');
+  g.players.forEach(p=>delete p._new);
+  return head + `<div class="hero"><small>${t.name.toUpperCase()} · ${rs(t.rate)}/HR</small>
+    <div class="clock mono" data-tick="${g.start}">${hms(now()-g.start)}</div><div class="live">GAME ON · since ${clockT(g.start)}</div>
+    <div class="money"><span>Table so far</span><b data-amt="${t.id}">${rs(b.total)}</b></div></div>
+    <div class="pad"><div class="sec">Players · ${g.players.length}</div><div class="list">${rows}</div>
+    <div class="addbox" id="ab"><input id="an" placeholder="Friend's name" autocomplete="off"><button data-add="${t.id}">Add</button></div>
+    <div class="gap"></div><button class="go line" data-showadd>＋ Add player</button><div class="gap"></div>
+    <button class="go dark" data-end="${t.id}">■ End game &amp; split bill</button>
+    <p class="note">Each player pays only for the minutes they were on the table.</p></div>`;
+}
+
+function vBill(gid){
+  const g = S.done.find(x=>x.id===gid);
+  if (!g) return '<div class="pad"><h2>Bill not found</h2></div>';
+  const t = S.tables.find(x=>x.id===g.table);
+  const segs = g.shares.map(s=>`<i style="flex:${s.amt};background:${col(s.n)}"></i>`).join('');
+  const cards = g.shares.map((s,k)=>{
+    let foot;
+    if (!s.pay) foot = `<div class="paybtns"><button class="b-upi" data-pay="${gid}:${k}:upi">Pay UPI</button><button class="b-cash" data-pay="${gid}:${k}:cash">Cash at counter</button></div>`;
+    else if (s.status==='ok') foot = `<div class="sent ok">✓ ${s.pay==='upi'?'UPI':'Cash'} received · confirmed by counter</div>`;
+    else foot = `<div class="sent">${s.pay==='upi'?'UPI sent':'Paying cash'} · waiting for counter to confirm</div>`;
+    return `<div class="share"><div class="h">${av(s.n)}<div class="nm"><b>${esc(s.n)}</b><small>played ${s.mins} min</small></div><div class="a">${rs(s.amt)}</div></div>${foot}</div>`;
+  }).join('');
+  return `<div class="top"><div class="logo">CC</div><div><h1>Cue Corner</h1><small>Bill · ${t.name}</small></div><div class="who">BILL</div></div>
+    <div class="billh"><small>${t.name.toUpperCase()} · ${clockT(g.start)} – ${clockT(g.end)}</small>
+    <div class="tot"><b>${rs(g.total)}</b><span>${Math.round((g.end-g.start)/MIN)} min × ${rs(t.rate)}/hr</span></div><div class="seg">${segs}</div></div>
+    <div class="pad"><div class="sec">Split by time played</div><div class="list">${cards}</div>
+    <p class="note">Joined late? You pay only from when you joined. Shared minutes are split equally.</p>
+    <div class="gap"></div><a class="go line" style="text-align:center;text-decoration:none" href="#t=${t.id}">Back to table</a></div>`;
+}
+
+function vPay(){
+  const all = S.done.flatMap(g=>g.shares.map((s,k)=>({...s, g, k, t:S.tables.find(x=>x.id===g.table)})));
+  const wait = all.filter(s=>s.status==='wait').sort((a,b)=>b.at-a.at);
+  const ok = all.filter(s=>s.status==='ok').sort((a,b)=>b.at-a.at);
+  const c = collected();
+  const row = (s, btn) => `<div class="row">${av(s.n)}<div class="nm"><b>${esc(s.n)} · ${rs(s.amt)}</b><small>${s.t.name} · ${clockT(s.at)}</small></div>
+    <span class="pill ${s.pay==='upi'?'p-upi':'p-cash'}">${s.pay==='upi'?'UPI':'CASH'}</span>${btn?`<button class="okb" data-ok="${s.g.id}:${s.k}">Confirm</button>`:'<span class="pill p-ok">✓</span>'}</div>`;
+  return ownerTop('pay') + `<div class="pad"><h2>Payments</h2><div class="sub">Confirm when the UPI shows in your app or the cash is in the drawer</div>
+    <div class="sum"><div class="box"><small>UPI confirmed</small><b>${rs(c.upi)}</b></div><div class="box"><small>Cash confirmed</small><b>${rs(c.cash)}</b></div></div>
+    <div class="sec">To confirm · ${wait.length}</div><div class="list">${wait.length?wait.map(s=>row(s,1)).join(''):'<div class="empty">All payments confirmed ✓</div>'}</div>
+    <div class="sec">Confirmed today · ${ok.length}</div><div class="list">${ok.slice(0,6).map(s=>row(s,0)).join('')}</div></div>`;
+}
+
+function vDash(){
+  const c = collected();
+  const pend = S.done.flatMap(g=>g.shares).filter(s=>s.status==='wait').reduce((a,s)=>a+s.amt,0);
+  const live = S.tables.filter(t=>t.game).reduce((a,t)=>a+bill(t.game,t.rate).total,0);
+  const mins = t => S.done.filter(g=>g.table===t.id).reduce((a,g)=>a+(g.end-g.start)/MIN,0) + (t.game?(now()-t.game.start)/MIN:0);
+  const totalMin = S.tables.reduce((a,t)=>a+mins(t),0);
+  const maxM = Math.max(...S.tables.map(mins), 1);
+  const bars = S.tables.map(t=>{ const m = mins(t); return `<div><div class="l"><span>${t.name}</span><span>${(m/60).toFixed(1)} h · ${S.done.filter(g=>g.table===t.id).length + (t.game?1:0)} games</span></div><div class="bar"><i style="width:${100*m/maxM}%"></i></div></div>`; }).join('');
+  return ownerTop('dash') + `<div class="pad"><h2>Today</h2><div class="sub">Live · updates every second</div>
+    <div class="sum"><div class="box g"><small>Collected</small><b>${rs(c.all)}</b></div><div class="box r"><small>To confirm</small><b>${rs(pend)}</b></div>
+    <div class="box"><small>Running now</small><b>${S.tables.filter(t=>t.game).length}/${S.tables.length} · ${rs(live)}</b></div><div class="box"><small>Table hours</small><b>${(totalMin/60).toFixed(1)} h</b></div></div>
+    <div class="sec">Cash vs UPI</div><div class="hrs"><div class="l"><span>UPI ${rs(c.upi)}</span><span>Cash ${rs(c.cash)}</span></div>
+    <div class="split"><i style="flex:${c.upi};background:var(--blu)"></i><i style="flex:${c.cash};background:#e0a640"></i></div>
+    <div class="leg"><span style="--c:var(--blu)">UPI</span><span style="--c:#e0a640">Cash</span><span style="--c:var(--felt)">${S.done.length} games done</span></div></div>
+    <div class="sec">Hours per table</div><div class="hrs">${bars}</div></div>`;
+}
+
+function draw(){
+  const r = route();
+  const v = r.k==='t' ? vPlayer(r.v) : r.k==='bill' ? vBill(r.v) : r.k==='pay' ? vPay() : r.k==='dash' ? vDash() : vTables();
+  document.getElementById('app').innerHTML = v;
+}
+function tick(){
+  document.querySelectorAll('[data-tick]').forEach(e=>{ const f = e.firstChild; const txt = hms(now()-+e.dataset.tick); if (f && f.nodeType===3) f.nodeValue = txt; else e.textContent = txt; });
+  const r = route();
+  S.tables.forEach(t=>{ if (!t.game) return; const b = bill(t.game, t.rate);
+    document.querySelectorAll(`[data-amt="${t.id}"]`).forEach(e=>e.textContent = rs(b.total));
+    if (r.k==='t' && +r.v===t.id) document.querySelectorAll('[data-share]').forEach(e=>e.textContent = rs(b.shares[+e.dataset.share].amt)+' so far'); });
+}
+setInterval(tick, 1000);
+
+document.addEventListener('click', e=>{
+  const d = e.target.closest('button'); if (!d) return;
+  const ds = d.dataset;
+  if (ds.start){ const t = S.tables.find(x=>x.id===+ds.start); const n = (document.getElementById('pn').value||'Player 1').trim();
+    t.game = {id:'g'+Date.now(), start:now(), players:[{n, join:now()}]}; save(); draw(); }
+  if (ds.showadd!==undefined){ document.getElementById('ab').classList.add('on'); document.getElementById('an').focus(); }
+  if (ds.add){ const t = S.tables.find(x=>x.id===+ds.add); const n = (document.getElementById('an').value||'').trim(); if (!n) return;
+    t.game.players.push({n, join:now(), _new:1}); draw(); save(); }
+  if (ds.end){ const t = S.tables.find(x=>x.id===+ds.end); const g = t.game, end = now();
+    g.end = end; g.players.forEach(p=>{ if (!p.leave) p.leave = end; });
+    const b = bill(g, t.rate);
+    S.done.push({id:g.id, table:t.id, start:g.start, end, players:g.players, total:b.total, shares:b.shares.map(s=>({...s, pay:null, status:null}))});
+    t.game = null; save(); location.hash = 'bill=' + g.id; }
+  if (ds.pay){ const [gid, k, m] = ds.pay.split(':'); const s = S.done.find(x=>x.id===gid).shares[+k];
+    s.pay = m; s.status = 'wait'; s.at = now(); save(); draw(); }
+  if (ds.ok){ const [gid, k] = ds.ok.split(':'); S.done.find(x=>x.id===gid).shares[+k].status = 'ok'; save(); draw(); }
+});
+document.getElementById('ff').onclick = ()=>__shift(600);
+document.getElementById('rst').onclick = ()=>{ localStorage.removeItem(KEY); S = load(); location.hash = 'tables'; draw(); };
+draw();
+</script>
+</body></html>
